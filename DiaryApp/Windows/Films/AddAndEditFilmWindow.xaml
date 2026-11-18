@@ -5,7 +5,6 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows.Films"
         mc:Ignorable="d"
-        Closed="Window_Closed"
         Title="AddAndEditFilmWindow" Height="500" Width="350">
     <Grid Background="#FCFCEE">
 

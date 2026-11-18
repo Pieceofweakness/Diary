@@ -46,43 +46,24 @@ namespace DiaryApp.Windows
         {
             
             AddAndEditFilmWindow addNewFilm = new AddAndEditFilmWindow(true);
-            addNewFilm.Show();
-            this.Hide();
+            addNewFilm.ShowDialog();
         }
 
         private void butEditFilm_Click(object sender, RoutedEventArgs e)
         {
-            Film film = new Film();
-            film.id_film = 5;
-            film.name_film = "test123";
-            film.director = "test123";
-            film.start = new DateOnly(1999, 01, 01);
-            film.finish = new DateOnly(2000, 01, 01);
-            film.status = "droped";
-            film.grade = 1.234f;
-            film.note = "shit";
-
-            try
+            if (FilmsGrid.SelectedItem is Film selectedFilm)
             {
-                filmsRepository.UpdateFilm(film);
+                AddAndEditFilmWindow editFilm = new AddAndEditFilmWindow(false, selectedFilm);
+                editFilm.ShowDialog();
 
-                var updatedList = filmsRepository.GetAllFilms();
-                films.Clear();
-
-                foreach(var i in updatedList)
+                foreach (var i in films)
                 {
-                    films.Add(i);
+                    if (i.id_film == selectedFilm.id_film)
+                    {
+                        selectedFilm = i;
+                    }
                 }
-
-                MessageBox.Show("Фильм изменен");
-                
             }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
-
-
         }
 
         private void butDeleteFilm_Click(object sender, RoutedEventArgs e)

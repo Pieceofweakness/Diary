@@ -30,11 +30,13 @@ namespace DiaryApp.Windows.Films
         public string noteFilm;
 
         private FilmsRepository filmsRepository;
+        private Film editingFilm = null;
 
-        public AddAndEditFilmWindow(bool NewFilm)
+        public AddAndEditFilmWindow(bool NewFilm, Film filmToEdit = null)
         {
             InitializeComponent();
             filmsRepository = new FilmsRepository();
+            editingFilm = filmToEdit;
 
 
             if (NewFilm)
@@ -42,73 +44,89 @@ namespace DiaryApp.Windows.Films
                 Title = "Добавление нового фильма";
                 butAddOrSave.Content = "Добавить";
             }
+            else
+            {
+                Title = "Редактирование фильма";
+                butAddOrSave.Content = "Изменить";
+
+                if (editingFilm != null)
+                {
+                    LoadDataForEdit();
+                }
+
+            }
 
         }
+
+
+
+
+
+
 
         private void butAddOrSave_Click(object sender, RoutedEventArgs e)
         {
             LoadData();
             statusFilm = SelectedStatus(statusFilm);
 
-            if (string.IsNullOrEmpty(filmName))
-            {
-                MessageBox.Show("Введите название фильма");
-                return;
-            }
-            
-            if (startFilm == null)
-            {
-                MessageBox.Show("Введите начало просмотра фильма");
-                return;
-            }
+            if (!ValidateData()) return;
 
-            if (startFilm > finishFilm)
-            {
-                MessageBox.Show("Начало не может быть больше конца");
-                return;
-            }
 
-            if (statusFilm == "Undefinded")
+            if (editingFilm != null)
             {
-                MessageBox.Show("Выберите статус фильма");
-                return;
-            }
+                editingFilm.name_film = filmName;
+                editingFilm.director = directorFilm;
+                editingFilm.start = startFilm;
+                editingFilm.finish = finishFilm;
+                editingFilm.status = statusFilm;
+                editingFilm.grade = gradeFilm;
+                editingFilm.note = noteFilm;
 
-            if (gradeFilm < 0)
-            {
-                MessageBox.Show("Введите оценку фильма");
-                return;
-            }
-
-            var film = new Film
-            {
-                name_film = filmName,
-                director = directorFilm,
-                start = startFilm,
-                finish = finishFilm,
-                status = statusFilm,
-                grade = gradeFilm,
-                note = noteFilm,
-            };
-
-            try
-            {
-                bool result = filmsRepository.AddFilm(film);
-
-                if (result)
+                try
                 {
-                    MessageBox.Show("Новый фильм успешно добавлен");
-                    this.Close();
+                    bool result = filmsRepository.UpdateFilm(editingFilm);
+
+                    if (result)
+                    {
+                        MessageBox.Show($"Фильм {editingFilm.name_film} отредактирован");
+                        this.Close();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Не удалось отредактировать фильм - {ex.Message}");
                 }
 
             }
-            catch(Exception ex)
+            else
             {
-                MessageBox.Show($"Не удалось добавить фильм - {ex.Message}");
+                var film = new Film
+                {
+                    name_film = filmName,
+                    director = directorFilm,
+                    start = startFilm,
+                    finish = finishFilm,
+                    status = statusFilm,
+                    grade = gradeFilm,
+                    note = noteFilm,
+                };
+
+                try
+                {
+                    bool result = filmsRepository.AddFilm(film);
+
+                    if (result)
+                    {
+                        MessageBox.Show("Новый фильм успешно добавлен");
+                        this.Close();
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Не удалось добавить фильм - {ex.Message}");
+                }
             }
-
-
-            
 
         }
 
@@ -116,6 +134,12 @@ namespace DiaryApp.Windows.Films
         {
             this.Close();
         }
+        
+
+
+
+
+
 
         private void LoadData()
         {
@@ -139,10 +163,81 @@ namespace DiaryApp.Windows.Films
             {
                 statusFilm = cmbStatusFilm.Text;
             }
+
             gradeFilm = (float)slidGradeFilm.Value;
             noteFilm = txtNoteFilm.Text;
 
         }
+
+        private void LoadDataForEdit()
+        {
+            txtNameFilm.Text = editingFilm.name_film;
+            txtDirectorFilm.Text = editingFilm.director;
+            if (editingFilm.start.HasValue)
+                dateStartFilm.SelectedDate = editingFilm.start.Value.ToDateTime(TimeOnly.MinValue);
+
+            if (editingFilm.finish.HasValue)
+                dateFinishFilm.SelectedDate = editingFilm.finish.Value.ToDateTime(TimeOnly.MinValue);
+
+            string russianStatus = GetRussianStatus(editingFilm.status);
+            
+            foreach (ComboBoxItem item in cmbStatusFilm.Items)
+            {
+                if (item.Content.ToString() == russianStatus)
+                {
+                    cmbStatusFilm.SelectedItem = item;
+                    break;
+                }
+            }
+
+            txtNoteFilm.Text = editingFilm.note;
+            slidGradeFilm.Value = editingFilm.grade;
+
+        }
+
+
+
+
+
+
+        private bool ValidateData()
+        {
+            if (string.IsNullOrEmpty(filmName))
+            {
+                MessageBox.Show("Введите название фильма");
+                return false;
+            }
+
+            if (startFilm == null)
+            {
+                MessageBox.Show("Введите начало просмотра фильма");
+                return false;
+            }
+
+            if (startFilm > finishFilm)
+            {
+                MessageBox.Show("Начало не может быть больше конца");
+                return false;
+            }
+
+            if (statusFilm == "Undefinded")
+            {
+                MessageBox.Show("Выберите статус фильма");
+                return false;
+            }
+
+            if (gradeFilm < 0)
+            {
+                MessageBox.Show("Введите оценку фильма");
+                return false;
+            }
+            return true;
+        }
+
+
+
+
+
 
 
 
@@ -162,14 +257,20 @@ namespace DiaryApp.Windows.Films
 
         }
 
-
-
-        private void Window_Closed(object sender, EventArgs e)
+        private string GetRussianStatus(string status)
         {
-            FilmsWindow filmWindow = new FilmsWindow();
-            filmWindow.Show();
+            switch (status)
+            {
+                case "active":
+                    return "В процессе";
+                case "droped":
+                    return "Брошен";
+                case "finished":
+                    return "Завершен";
+                default:
+                    return "Undefinded";
+            }
         }
-
 
 
 
