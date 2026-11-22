@@ -59,15 +59,11 @@ namespace DiaryApp.Windows.Films
         }
 
 
-
-
-
-
-
+        //Логика кнопок
         private void butAddOrSave_Click(object sender, RoutedEventArgs e)
         {
             LoadData();
-            statusFilm = SelectedStatus(statusFilm);
+            statusFilm = GetEnglishStatus(statusFilm);
 
             if (!ValidateData()) return;
 
@@ -137,10 +133,7 @@ namespace DiaryApp.Windows.Films
         
 
 
-
-
-
-
+        //Заполнение полей ввода для редактирования и наоборот
         private void LoadData()
         {
             filmName = txtNameFilm.Text;
@@ -196,10 +189,7 @@ namespace DiaryApp.Windows.Films
         }
 
 
-
-
-
-
+        //Проверка корректности
         private bool ValidateData()
         {
             if (string.IsNullOrEmpty(filmName))
@@ -235,13 +225,8 @@ namespace DiaryApp.Windows.Films
         }
 
 
-
-
-
-
-
-
-        private string SelectedStatus(string status)
+        //Работа со статусами
+        private string GetEnglishStatus(string status)
         {
             switch (status)
             {
