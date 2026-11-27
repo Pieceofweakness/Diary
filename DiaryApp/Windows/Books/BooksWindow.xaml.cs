@@ -1,5 +1,9 @@
-﻿using System;
+﻿using DiaryApp.Data.Books;
+using DiaryApp.Data.Films;
+using DiaryApp.Models;
+using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,9 +23,17 @@ namespace DiaryApp.Windows
     /// </summary>
     public partial class BooksWindow : Window
     {
+        private BooksRepository booksRepository;
+        private ObservableCollection<Book> books;
+
+
         public BooksWindow()
         {
             InitializeComponent();
+            booksRepository = new BooksRepository();
+            books = new ObservableCollection<Book>(booksRepository.GetAllBooks());
+            BooksGrid.ItemsSource = books;
+
         }
         private void Window_Closed(object sender, EventArgs e)
         {
@@ -41,7 +53,31 @@ namespace DiaryApp.Windows
 
         private void butDeleteBook_Click(object sender, RoutedEventArgs e)
         {
-
+            if (BooksGrid.SelectedItem is Book selectedBook)
+            {
+                var acceptWindow = MessageBox.Show($"Вы уверены в удалении книги {selectedBook.name_book}?", "Подтверждение: ", MessageBoxButton.YesNo);
+                
+                if (acceptWindow == MessageBoxResult.Yes)
+                {
+                    try
+                    {
+                        bool success = booksRepository.DeleteBook(selectedBook);
+                        if (success)
+                        {
+                            books.Remove(selectedBook);
+                            MessageBox.Show($"Книга {selectedBook.name_book} успешно удалена");
+                        }
+                    }
+                    catch(Exception ex)
+                    {
+                        MessageBox.Show($"Не удалось удалить книгу, причина - {ex.Message}");
+                    }
+                }
+            }
+            else
+            {
+                MessageBox.Show("Сначала выберите книгу для удаления");
+            }
         }
     }
 }

@@ -27,13 +27,10 @@ namespace DiaryApp.Windows
 
         private void booksBut_Click(object sender, RoutedEventArgs e)
         {
-            TestConnection ts = new TestConnection();
-            MessageBox.Show(ts.Test());
 
-
-            //BooksWindow booksWindow = new BooksWindow();
-            //booksWindow.Show();
-            //this.Hide();
+            BooksWindow booksWindow = new BooksWindow();
+            booksWindow.Show();
+            this.Hide();
         }
 
         private void filmsBut_Click(object sender, RoutedEventArgs e)
