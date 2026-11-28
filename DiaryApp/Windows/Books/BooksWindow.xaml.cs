@@ -1,6 +1,7 @@
 ﻿using DiaryApp.Data.Books;
 using DiaryApp.Data.Films;
 using DiaryApp.Models;
+using DiaryApp.Windows.Books;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -43,12 +44,25 @@ namespace DiaryApp.Windows
 
         private void butAddNewBook_Click(object sender, RoutedEventArgs e)
         {
-
+            AddAndEditBookWindow addNewBook = new AddAndEditBookWindow(true);
+            addNewBook.ShowDialog();
         }
 
         private void butEditBook_Click(object sender, RoutedEventArgs e)
         {
+            if(BooksGrid.SelectedItem is Book selectedBook)
+            {
+                AddAndEditBookWindow editBook = new AddAndEditBookWindow(false, selectedBook);
+                editBook.ShowDialog();
 
+                foreach(var i in books)
+                {
+                    if (i.id_book == selectedBook.id_book)
+                    {
+                        selectedBook = i;
+                    }
+                }
+            }
         }
 
         private void butDeleteBook_Click(object sender, RoutedEventArgs e)

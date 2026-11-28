@@ -36,3 +36,5 @@ D:\Обучение\C#\Diary\DiaryApp\obj\Debug\net8.0-windows\Windows\Books\Boo
 D:\Обучение\C#\Diary\DiaryApp\obj\Debug\net8.0-windows\Windows\Films\AddAndEditFilmWindow.baml
 D:\Обучение\C#\Diary\DiaryApp\obj\Debug\net8.0-windows\Windows\Films\FilmsWindow.baml
 D:\Обучение\C#\Diary\DiaryApp\obj\Debug\net8.0-windows\Windows\Games\GamesWindow.baml
+D:\Обучение\C#\Diary\DiaryApp\obj\Debug\net8.0-windows\Windows\Books\AddAndEditBookWindow.g.cs
+D:\Обучение\C#\Diary\DiaryApp\obj\Debug\net8.0-windows\Windows\Books\AddAndEditBookWindow.baml

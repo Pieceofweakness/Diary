@@ -11,8 +11,8 @@ namespace DiaryApp.Models
         public int id_book { get; set; }
         public string name_book { get; set; }
         public string author { get; set; }
-        public DateOnly start { get; set; }
-        public DateOnly finish { get; set; }
+        public DateOnly? start { get; set; }
+        public DateOnly? finish { get; set; }
         public string status { get; set; }
         public double grade { get; set; }
         public string note { get; set; }
