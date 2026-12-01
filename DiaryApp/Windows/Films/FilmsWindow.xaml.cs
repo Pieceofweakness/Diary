@@ -36,11 +36,6 @@ namespace DiaryApp.Windows
             FilmsGrid.ItemsSource = films;
 
         }
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            StartWindow startWindow = new StartWindow();
-            startWindow.Show();
-        }
 
         private void butAddNewFilm_Click(object sender, RoutedEventArgs e)
         {

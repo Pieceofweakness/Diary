@@ -5,7 +5,6 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows"
         mc:Ignorable="d"
-        Closed="Window_Closed"
         Title="Книги" Height="350" Width="800">
     <Grid Background="#FCFCEE">
         <Grid.RowDefinitions>
@@ -41,7 +40,7 @@
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Название" Binding="{Binding name_book}" Width="*"/>
-                <DataGridTextColumn Header="Режиссёр" Binding="{Binding author}" Width="*"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding author}" Width="*"/>
                 <DataGridTextColumn Header="Начало" Binding="{Binding start}" Width="*"/>
                 <DataGridTextColumn Header="Окончание" Binding="{Binding finish}" Width="*"/>
                 <DataGridTextColumn Header="Статус" Binding="{Binding status}" Width="*"/>

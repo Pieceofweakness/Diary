@@ -36,12 +36,6 @@ namespace DiaryApp.Windows
             GamesGrid.ItemsSource = games;
             
         }
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            StartWindow startWindow = new StartWindow();
-            startWindow.Show();
-        }
-
 
 
         private void butAddNewGame_Click(object sender, RoutedEventArgs e)

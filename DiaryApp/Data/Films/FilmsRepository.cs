@@ -31,9 +31,11 @@ namespace DiaryApp.Data.Films
             {
                 conn.Open();
                 string sql = @"INSERT INTO films(name_film,director,start,finish,status,grade,note)
-                             VALUES (@name_film,@director,@start,@finish,@status,@grade,@note)";
+                             VALUES (@name_film,@director,@start,@finish,@status,@grade,@note)
+                             RETURNING id_film";
 
-                var result = conn.Execute(sql, new
+                
+                int newId = conn.ExecuteScalar<int>(sql, new
                 {
                     film.name_film,
                     film.director,
@@ -46,8 +48,9 @@ namespace DiaryApp.Data.Films
 
 
 
+                film.id_film = newId;
 
-                return result > 0;
+                return newId > 0;
             }
         }
 

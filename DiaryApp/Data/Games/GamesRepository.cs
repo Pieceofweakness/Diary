@@ -30,7 +30,8 @@ namespace DiaryApp.Data.Games
                 string sql = @"INSERT INTO games(name_game,studio,start,finish,status,grade,note)
                              VALUES (@name_game,@studio,@start,@finish,@status,@grade,@note)";
 
-                var result = conn.Execute(sql, new
+                
+                int newId = conn.ExecuteScalar<int>(sql, new
                 {
                     game.name_game,
                     game.studio,
@@ -41,7 +42,10 @@ namespace DiaryApp.Data.Games
                     game.note
                 });
 
-                return result > 0;
+                game.id_game = newId;
+
+
+                return newId > 0;
             }
         }
 

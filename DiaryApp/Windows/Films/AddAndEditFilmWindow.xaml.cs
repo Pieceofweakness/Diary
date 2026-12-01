@@ -21,13 +21,7 @@ namespace DiaryApp.Windows.Films
     /// </summary>
     public partial class AddAndEditFilmWindow : Window
     {
-        public string filmName;
-        public string directorFilm;
-        public DateOnly? startFilm;
-        public DateOnly? finishFilm;
-        public string statusFilm;
-        public float gradeFilm;
-        public string noteFilm;
+        
         public Film ResultFilm { get; private set; }
 
         private FilmsRepository filmsRepository;
@@ -63,10 +57,16 @@ namespace DiaryApp.Windows.Films
         //Логика кнопок
         private void butAddOrSave_Click(object sender, RoutedEventArgs e)
         {
-            LoadData();
-            statusFilm = GetEnglishStatus(statusFilm);
+            string filmName = txtNameFilm.Text;
+            string directorFilm = txtDirectorFilm.Text;
+            DateOnly? startFilm = dateStartFilm.SelectedDate.HasValue ? DateOnly.FromDateTime(dateStartFilm.SelectedDate.Value) : null;
+            DateOnly? finishFilm = dateFinishFilm.SelectedDate.HasValue ? DateOnly.FromDateTime(dateFinishFilm.SelectedDate.Value) : null;
+            string statusFilm = (cmbStatusFilm.SelectedItem as ComboBoxItem)?.Content.ToString() ?? cmbStatusFilm.Text;
+            float gradeFilm = (float)slidGradeFilm.Value;
+            string noteFilm = txtNoteFilm.Text;
 
-            if (!ValidateData()) return;
+
+            if (!ValidateData(filmName, startFilm,finishFilm, statusFilm)) return;
 
 
             if (editingFilm != null)
@@ -136,35 +136,8 @@ namespace DiaryApp.Windows.Films
         
 
 
-        //Заполнение полей ввода для редактирования и наоборот
-        private void LoadData()
-        {
-            filmName = txtNameFilm.Text;
-            directorFilm = txtDirectorFilm.Text;
-            if (dateStartFilm.SelectedDate.HasValue)
-                startFilm = DateOnly.FromDateTime(dateStartFilm.SelectedDate.Value);
-            else
-                startFilm = null;
-
-            if (dateFinishFilm.SelectedDate.HasValue)
-                finishFilm = DateOnly.FromDateTime(dateFinishFilm.SelectedDate.Value);
-            else
-                finishFilm = null;
-
-            if (cmbStatusFilm.SelectedItem is ComboBoxItem selectedLayout)
-            {
-                statusFilm = selectedLayout.Content.ToString();
-            }
-            else
-            {
-                statusFilm = cmbStatusFilm.Text;
-            }
-
-            gradeFilm = (float)slidGradeFilm.Value;
-            noteFilm = txtNoteFilm.Text;
-
-        }
-
+        //Заполнение полей для редактирования
+        
         private void LoadDataForEdit()
         {
             txtNameFilm.Text = editingFilm.name_film;
@@ -175,11 +148,10 @@ namespace DiaryApp.Windows.Films
             if (editingFilm.finish.HasValue)
                 dateFinishFilm.SelectedDate = editingFilm.finish.Value.ToDateTime(TimeOnly.MinValue);
 
-            string russianStatus = GetRussianStatus(editingFilm.status);
             
             foreach (ComboBoxItem item in cmbStatusFilm.Items)
             {
-                if (item.Content.ToString() == russianStatus)
+                if (item.Content.ToString() == editingFilm.status)
                 {
                     cmbStatusFilm.SelectedItem = item;
                     break;
@@ -193,71 +165,33 @@ namespace DiaryApp.Windows.Films
 
 
         //Проверка корректности
-        private bool ValidateData()
+        private bool ValidateData(string name, DateOnly? start, DateOnly? finish, string status)
         {
-            if (string.IsNullOrEmpty(filmName))
+            if (string.IsNullOrEmpty(name))
             {
                 MessageBox.Show("Введите название фильма");
                 return false;
             }
 
-            if (startFilm == null)
+            if (start == null)
             {
                 MessageBox.Show("Введите начало просмотра фильма");
                 return false;
             }
 
-            if (startFilm > finishFilm)
+            if (start > finish)
             {
                 MessageBox.Show("Начало не может быть больше конца");
                 return false;
             }
 
-            if (statusFilm == "Undefinded")
+            if (string.IsNullOrEmpty(status))
             {
                 MessageBox.Show("Выберите статус фильма");
                 return false;
             }
 
-            if (gradeFilm < 0)
-            {
-                MessageBox.Show("Введите оценку фильма");
-                return false;
-            }
             return true;
-        }
-
-
-        //Работа со статусами
-        private string GetEnglishStatus(string status)
-        {
-            switch (status)
-            {
-                case "В процессе":
-                    return "active";
-                case "Брошен":
-                    return "droped";
-                case "Завершен":
-                    return "finished";
-                default:
-                    return "Undefinded";
-            }
-
-        }
-
-        private string GetRussianStatus(string status)
-        {
-            switch (status)
-            {
-                case "active":
-                    return "В процессе";
-                case "droped":
-                    return "Брошен";
-                case "finished":
-                    return "Завершен";
-                default:
-                    return "Undefinded";
-            }
         }
 
 

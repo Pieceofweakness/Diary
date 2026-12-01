@@ -22,13 +22,7 @@ namespace DiaryApp.Windows.Games
     /// </summary>
     public partial class AddAndEditGameWindow : Window
     {
-        public string gameName;
-        public string studioGame;
-        public DateOnly? startGame;
-        public DateOnly? finishGame;
-        public string statusGame;
-        public float gradeGame;
-        public string noteGame;
+        
         public Game ResultGame { get; private set; }
 
         private GamesRepository gamesRepository;
@@ -63,9 +57,15 @@ namespace DiaryApp.Windows.Games
         //Логика кнопок
         private void butAddOrSave_Click(object sender, RoutedEventArgs e)
         {
-            LoadData();
+            string gameName = txtNameGame.Text;
+            string studioGame = txtStudioGame.Text;
+            DateOnly? startGame = dateStartGame.SelectedDate.HasValue ? DateOnly.FromDateTime(dateStartGame.SelectedDate.Value) : null;
+            DateOnly? finishGame = dateFinishGame.SelectedDate.HasValue ? DateOnly.FromDateTime(dateFinishGame.SelectedDate.Value) : null;
+            string statusGame = (cmbStatusGame.SelectedItem as ComboBoxItem)?.Content.ToString() ?? cmbStatusGame.Text;
+            float gradeGame = (float)slidGradeGame.Value;
+            string noteGame = txtNoteGame.Text;
 
-            if (!ValidateData()) return;
+            if (!ValidateData(gameName, startGame, finishGame, statusGame)) return;
 
 
             if (editingGame != null)
@@ -135,40 +135,7 @@ namespace DiaryApp.Windows.Games
             this.Close();
         }
 
-        //Заполнение полей ввода для редактирования и наоборот
-        private void LoadData()
-        {
-            gameName = txtNameGame.Text;
-            studioGame = txtStudioGame.Text;
-
-            if (dateStartGame.SelectedDate.HasValue)
-                startGame = DateOnly.FromDateTime(dateStartGame.SelectedDate.Value);
-            else
-                startGame = null;
-
-            if (dateFinishGame.SelectedDate.HasValue)
-                startGame = DateOnly.FromDateTime(dateStartGame.SelectedDate.Value);
-            else
-                finishGame = null;
-
-
-            if (cmbStatusGame.SelectedItem is ComboBoxItem selectedLayout)
-            {
-                statusGame = selectedLayout.Content.ToString();
-            }
-            else
-            {
-                statusGame = cmbStatusGame.Text;
-            }
-
-            
-            gradeGame = (float)slidGradeGame.Value;
-            noteGame = txtNoteGame.Text;
-
-
-
-        }
-
+        //Заполнение полей для редактирования
         private void LoadDataForEdit()
         {
             txtNameGame.Text = editingGame.name_game;
@@ -196,37 +163,32 @@ namespace DiaryApp.Windows.Games
 
 
         //Проверка корректности
-        private bool ValidateData()
+        private bool ValidateData(string name, DateOnly? start, DateOnly? finish, string status)
         {
-            if (string.IsNullOrEmpty(gameName))
+            if (string.IsNullOrEmpty(name))
             {
                 MessageBox.Show("Введите название игры");
                 return false;
             }
 
-            if (startGame == null)
+            if (start == null)
             {
                 MessageBox.Show("Введите начало прохождения игры");
                 return false;
             }
 
-            if (startGame > finishGame)
+            if (start > finish)
             {
                 MessageBox.Show("Начало не может быть больше конца");
                 return false;
             }
 
-            if (statusGame == "")
+            if (string.IsNullOrEmpty(status))
             {
                 MessageBox.Show("Выберите статус игры");
                 return false;
             }
 
-            if (gradeGame < 0)
-            {
-                MessageBox.Show("Введите оценку игры");
-                return false;
-            }
             return true;
         }
 

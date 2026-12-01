@@ -1,5 +1,4 @@
 ﻿using DiaryApp.Data.Books;
-using DiaryApp.Data.Films;
 using DiaryApp.Models;
 using DiaryApp.Windows.Books;
 using System;
@@ -36,12 +35,6 @@ namespace DiaryApp.Windows
             BooksGrid.ItemsSource = books;
 
         }
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            StartWindow startWindow = new StartWindow();
-            startWindow.Show();
-        }
-
         private void butAddNewBook_Click(object sender, RoutedEventArgs e)
         {
             AddAndEditBookWindow addNewBook = new AddAndEditBookWindow(true);

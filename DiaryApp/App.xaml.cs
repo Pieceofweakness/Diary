@@ -20,6 +20,7 @@ namespace DiaryApp
             databaseInitializer.Initialize();
 
             StartWindow startWindow = new StartWindow();
+            Application.Current.MainWindow = startWindow;
             startWindow.Show();
         }
     }

@@ -29,9 +29,11 @@ namespace DiaryApp.Data.Books
             {
                 conn.Open();
                 string sql = @"INSERT INTO books(name_book,author,start,finish,status,grade,note)
-                             VALUES (@name_book,@author,@start,@finish,@status,@grade,@note)";
+                             VALUES (@name_book,@author,@start,@finish,@status,@grade,@note)
+                             RETURNING id_book";
 
-                var result = conn.Execute(sql, new
+                
+                int newId = conn.ExecuteScalar<int>(sql, new
                 {
                     book.name_book,
                     book.author,
@@ -42,7 +44,10 @@ namespace DiaryApp.Data.Books
                     book.note
                 });
 
-                return result > 0;
+                book.id_book = newId;
+
+
+                return newId > 0;
             }
         }
 
