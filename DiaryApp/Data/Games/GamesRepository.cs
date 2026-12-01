@@ -51,8 +51,8 @@ namespace DiaryApp.Data.Games
             {
                 conn.Open();
                 string sql = @"UPDATE games set
-                             name_book = @name_game,
-                             author = @studio,
+                             name_game = @name_game,
+                             studio = @studio,
                              start = @start,
                              finish = @finish,
                              status = @status,

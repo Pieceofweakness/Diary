@@ -63,13 +63,8 @@ namespace DiaryApp.Windows.Books
         private void butAddOrSave_Click(object sender, RoutedEventArgs e)
         {
             LoadData();
-            statusBook = GetEnglishStatus(statusBook);
 
             if (!ValidateData()) return;
-
-
-            if (!ValidateData()) return;
-
 
             if (editingBook != null)
             {
@@ -174,11 +169,10 @@ namespace DiaryApp.Windows.Books
             if (editingBook.finish.HasValue)
                 dateFinishBook.SelectedDate = editingBook.finish.Value.ToDateTime(TimeOnly.MinValue);
 
-            string russianStatus = GetRussianStatus(editingBook.status);
 
             foreach(ComboBoxItem item in cmbStatusBook.Items)
             {
-                if (item.Content.ToString() == russianStatus)
+                if (item.Content.ToString() == editingBook.status)
                 {
                     cmbStatusBook.SelectedItem = item;
                     break;
@@ -213,7 +207,7 @@ namespace DiaryApp.Windows.Books
                 return false;
             }
 
-            if (statusBook == "Undefinded")
+            if (statusBook == "")
             {
                 MessageBox.Show("Выберите статус книги");
                 return false;
@@ -228,36 +222,6 @@ namespace DiaryApp.Windows.Books
         }
 
 
-        //Работа со статусами
-        private string GetRussianStatus(string status)
-        {
-            switch (status)
-            {
-                case "active":
-                    return "В процессе";
-                case "droped":
-                    return "Брошена";
-                case "finished":
-                    return "Завершена";
-                default:
-                    return "Undefinded";
-            }
-        }
-
-        private string GetEnglishStatus(string status)
-        {
-            switch (status)
-            {
-                case "В процессе":
-                    return "active";
-                case "Брошена":
-                    return "droped";
-                case "Завершена":
-                    return "finished";
-                default:
-                    return "Undefinded";
-            }
-        }
 
     }
 }
