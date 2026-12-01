@@ -45,7 +45,12 @@ namespace DiaryApp.Windows
         private void butAddNewBook_Click(object sender, RoutedEventArgs e)
         {
             AddAndEditBookWindow addNewBook = new AddAndEditBookWindow(true);
+
             addNewBook.ShowDialog();
+            if (addNewBook.ResultBook != null)
+            {
+                books.Add(addNewBook.ResultBook);
+            }
         }
 
         private void butEditBook_Click(object sender, RoutedEventArgs e)
@@ -55,12 +60,9 @@ namespace DiaryApp.Windows
                 AddAndEditBookWindow editBook = new AddAndEditBookWindow(false, selectedBook);
                 editBook.ShowDialog();
 
-                foreach(var i in books)
+                if (editBook.ResultBook != null)
                 {
-                    if (i.id_book == selectedBook.id_book)
-                    {
-                        selectedBook = i;
-                    }
+                    BooksGrid.Items.Refresh();
                 }
             }
         }

@@ -47,6 +47,11 @@ namespace DiaryApp.Windows
             
             AddAndEditFilmWindow addNewFilm = new AddAndEditFilmWindow(true);
             addNewFilm.ShowDialog();
+
+            if(addNewFilm.ResultFilm != null)
+            {
+                films.Add(addNewFilm.ResultFilm);
+            }
         }
 
         private void butEditFilm_Click(object sender, RoutedEventArgs e)
@@ -56,13 +61,11 @@ namespace DiaryApp.Windows
                 AddAndEditFilmWindow editFilm = new AddAndEditFilmWindow(false, selectedFilm);
                 editFilm.ShowDialog();
 
-                foreach (var i in films)
+                if (editFilm.ResultFilm != null)
                 {
-                    if (i.id_film == selectedFilm.id_film)
-                    {
-                        selectedFilm = i;
-                    }
+                    FilmsGrid.Items.Refresh();
                 }
+
             }
         }
 

@@ -28,6 +28,7 @@ namespace DiaryApp.Windows.Films
         public string statusFilm;
         public float gradeFilm;
         public string noteFilm;
+        public Film ResultFilm { get; private set; }
 
         private FilmsRepository filmsRepository;
         private Film editingFilm = null;
@@ -85,6 +86,7 @@ namespace DiaryApp.Windows.Films
                     if (result)
                     {
                         MessageBox.Show($"Фильм {editingFilm.name_film} отредактирован");
+                        ResultFilm = editingFilm;
                         this.Close();
                     }
                 }
@@ -114,6 +116,7 @@ namespace DiaryApp.Windows.Films
                     if (result)
                     {
                         MessageBox.Show("Новый фильм успешно добавлен");
+                        ResultFilm = film;
                         this.Close();
                     }
 

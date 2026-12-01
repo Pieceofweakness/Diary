@@ -29,9 +29,11 @@ namespace DiaryApp.Windows.Books
         public string statusBook;
         public float gradeBook;
         public string noteBook;
+        public Book ResultBook { get; private set; }
 
         private BooksRepository booksRepository;
         private Book editingBook = null;
+
 
         public AddAndEditBookWindow(bool newBook, Book bookToEdit = null)
         {
@@ -86,6 +88,7 @@ namespace DiaryApp.Windows.Books
                     if (result)
                     {
                         MessageBox.Show($"Книга {editingBook.name_book} отредактирована");
+                        ResultBook = editingBook;
                         this.Close();
                     }
                 }
@@ -116,6 +119,7 @@ namespace DiaryApp.Windows.Books
                     if (result)
                     {
                         MessageBox.Show("Новая книга успешно добавлена");
+                        ResultBook = book;
                         this.Close();
                     }
 
