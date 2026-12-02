@@ -29,22 +29,25 @@ namespace DiaryApp.Windows
         {
 
             BooksWindow booksWindow = new BooksWindow();
-            booksWindow.Show();
             this.Hide();
+            booksWindow.ShowDialog();
+            this.Show();
         }
 
         private void filmsBut_Click(object sender, RoutedEventArgs e)
         {
             FilmsWindow filmsWindow = new FilmsWindow();
-            filmsWindow.Show();
             this.Hide();
+            filmsWindow.ShowDialog();
+            this.Show();
         }
 
         private void gamesBut_Click(object sender, RoutedEventArgs e)
         {
             GamesWindow gamesWindow = new GamesWindow();
-            gamesWindow.Show();
             this.Hide();
+            gamesWindow.ShowDialog();
+            this.Show();
         }
     }
 }

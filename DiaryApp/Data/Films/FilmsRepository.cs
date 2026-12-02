@@ -5,18 +5,17 @@ using System.Text;
 using System.Threading.Tasks;
 using Dapper;
 using DiaryApp.Models;
-using Npgsql;
 
 namespace DiaryApp.Data.Films
 {
     public class FilmsRepository: IFilmsRepository
     {
-        private readonly string connectionString = $"Host=localhost;Port=5432;Database=diaryDB;Username=postgres;Password=1234";
+        private readonly MainConnection db = new MainConnection();
 
 
         public List<Film> GetAllFilms()
         {
-            using (var conn = new NpgsqlConnection(connectionString))
+            using (var conn = db.GetConnection())
             {
                 conn.Open();
                 string sql = @"SELECT * FROM films";
@@ -28,13 +27,15 @@ namespace DiaryApp.Data.Films
 
         public bool AddFilm(Film film)
         {
-            using(var conn = new NpgsqlConnection(connectionString))
+            using(var conn = db.GetConnection())
             {
                 conn.Open();
                 string sql = @"INSERT INTO films(name_film,director,start,finish,status,grade,note)
-                             VALUES (@name_film,@director,@start,@finish,@status::status,@grade,@note)";
+                             VALUES (@name_film,@director,@start,@finish,@status,@grade,@note)
+                             RETURNING id_film";
 
-                var result = conn.Execute(sql, new
+                
+                int newId = conn.ExecuteScalar<int>(sql, new
                 {
                     film.name_film,
                     film.director,
@@ -47,14 +48,15 @@ namespace DiaryApp.Data.Films
 
 
 
+                film.id_film = newId;
 
-                return result > 0;
+                return newId > 0;
             }
         }
 
         public bool UpdateFilm(Film film)
         {
-            using (var conn = new NpgsqlConnection(connectionString))
+            using (var conn = db.GetConnection())
             {
                 conn.Open();
                 string sql = @"UPDATE films set
@@ -62,7 +64,7 @@ namespace DiaryApp.Data.Films
                              director = @director,
                              start = @start,
                              finish = @finish,
-                             status = @status::status,
+                             status = @status,
                              grade = @grade,
                              note = @note
                             WHERE id_film = @id_film";
@@ -72,7 +74,7 @@ namespace DiaryApp.Data.Films
 
         public bool DeleteFilm(Film film)
         {
-            using (var conn = new NpgsqlConnection(connectionString))
+            using (var conn = db.GetConnection())
             {
                 conn.Open();
 

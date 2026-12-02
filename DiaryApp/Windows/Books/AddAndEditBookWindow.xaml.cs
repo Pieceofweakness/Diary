@@ -22,16 +22,12 @@ namespace DiaryApp.Windows.Books
     /// </summary>
     public partial class AddAndEditBookWindow : Window
     {
-        public string bookName;
-        public string authorBook;
-        public DateOnly? startBook;
-        public DateOnly? finishBook;
-        public string statusBook;
-        public float gradeBook;
-        public string noteBook;
+        
+        public Book ResultBook { get; private set; }
 
         private BooksRepository booksRepository;
         private Book editingBook = null;
+
 
         public AddAndEditBookWindow(bool newBook, Book bookToEdit = null)
         {
@@ -60,14 +56,17 @@ namespace DiaryApp.Windows.Books
         //Логика кнопок
         private void butAddOrSave_Click(object sender, RoutedEventArgs e)
         {
-            LoadData();
-            statusBook = GetEnglishStatus(statusBook);
+            string bookName = txtNameBook.Text;
+            string authorBook = txtAuthorBook.Text;
+            DateOnly? startBook = dateStartBook.SelectedDate.HasValue ? DateOnly.FromDateTime(dateStartBook.SelectedDate.Value) : null;
+            DateOnly? finishBook = dateFinishBook.SelectedDate.HasValue ? DateOnly.FromDateTime(dateFinishBook.SelectedDate.Value) : null;
+            string statusBook = (cmbStatusBook.SelectedItem as ComboBoxItem)?.Content.ToString() ?? cmbStatusBook.Text;
+            float gradeBook = (float)slidGradeBook.Value;
+            string noteBook = txtNoteBook.Text;
 
-            if (!ValidateData()) return;
 
 
-            if (!ValidateData()) return;
-
+            if (!ValidateData(bookName, startBook, finishBook, statusBook)) return;
 
             if (editingBook != null)
             {
@@ -86,6 +85,7 @@ namespace DiaryApp.Windows.Books
                     if (result)
                     {
                         MessageBox.Show($"Книга {editingBook.name_book} отредактирована");
+                        ResultBook = editingBook;
                         this.Close();
                     }
                 }
@@ -116,6 +116,7 @@ namespace DiaryApp.Windows.Books
                     if (result)
                     {
                         MessageBox.Show("Новая книга успешно добавлена");
+                        ResultBook = book;
                         this.Close();
                     }
 
@@ -133,34 +134,7 @@ namespace DiaryApp.Windows.Books
         }
 
 
-        //Заполнение полей ввода для редактирования и наоборот
-        private void LoadData()
-        {
-            bookName = txtNameBook.Text;
-            authorBook = txtAuthorBook.Text;
-            if (dateStartBook.SelectedDate.HasValue)
-                startBook = DateOnly.FromDateTime(dateStartBook.SelectedDate.Value);
-            else
-                startBook = null;
-
-            if (dateFinishBook.SelectedDate.HasValue)
-                finishBook = DateOnly.FromDateTime(dateFinishBook.SelectedDate.Value);
-            else
-                finishBook = null;
-
-            if (cmbStatusBook.SelectedItem is ComboBoxItem selectedLayout)
-            {
-                statusBook = selectedLayout.Content.ToString();
-            }
-            else
-            {
-                statusBook = cmbStatusBook.Text;
-            }
-
-            gradeBook = (float)slidGradeBook.Value;
-            noteBook = txtNoteBook.Text;
-        }
-
+        //Заполнение полей для редактирования
         private void LoadDataForEdit()
         {
             txtNameBook.Text = editingBook.name_book;
@@ -170,11 +144,10 @@ namespace DiaryApp.Windows.Books
             if (editingBook.finish.HasValue)
                 dateFinishBook.SelectedDate = editingBook.finish.Value.ToDateTime(TimeOnly.MinValue);
 
-            string russianStatus = GetRussianStatus(editingBook.status);
 
             foreach(ComboBoxItem item in cmbStatusBook.Items)
             {
-                if (item.Content.ToString() == russianStatus)
+                if (item.Content.ToString() == editingBook.status)
                 {
                     cmbStatusBook.SelectedItem = item;
                     break;
@@ -189,71 +162,35 @@ namespace DiaryApp.Windows.Books
 
 
         //Проверка корректности
-        private bool ValidateData()
+        private bool ValidateData(string name, DateOnly? start, DateOnly? finish, string status)
         {
-            if (string.IsNullOrEmpty(bookName))
+            if (string.IsNullOrEmpty(name))
             {
                 MessageBox.Show("Введите название книги");
                 return false;
             }
 
-            if (startBook == null)
+            if (start == null)
             {
                 MessageBox.Show("Введите начало прочтения книги");
                 return false;
             }
 
-            if (startBook > finishBook)
+            if (start > finish)
             {
                 MessageBox.Show("Начало не может быть больше конца");
                 return false;
             }
 
-            if (statusBook == "Undefinded")
+            if (string.IsNullOrEmpty(status))
             {
                 MessageBox.Show("Выберите статус книги");
-                return false;
-            }
-
-            if (gradeBook < 0)
-            {
-                MessageBox.Show("Введите оценку книги");
                 return false;
             }
             return true;
         }
 
 
-        //Работа со статусами
-        private string GetRussianStatus(string status)
-        {
-            switch (status)
-            {
-                case "active":
-                    return "В процессе";
-                case "droped":
-                    return "Брошена";
-                case "finished":
-                    return "Завершена";
-                default:
-                    return "Undefinded";
-            }
-        }
-
-        private string GetEnglishStatus(string status)
-        {
-            switch (status)
-            {
-                case "В процессе":
-                    return "active";
-                case "Брошена":
-                    return "droped";
-                case "Завершена":
-                    return "finished";
-                default:
-                    return "Undefinded";
-            }
-        }
 
     }
 }

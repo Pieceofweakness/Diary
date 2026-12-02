@@ -1,14 +1,19 @@
 {
   "version": 2,
-  "dgSpecHash": "kaYiHQvuW2c=",
+  "dgSpecHash": "B3NgZOEL308=",
   "success": true,
   "projectFilePath": "D:\\Обучение\\C#\\Diary\\DiaryApp\\DiaryApp.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\DX\\.nuget\\packages\\dapper\\2.1.89\\dapper.2.1.89.nupkg.sha512",
-    "C:\\Users\\DX\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
-    "C:\\Users\\DX\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.0\\microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
-    "C:\\Users\\DX\\.nuget\\packages\\npgsql\\10.0.3\\npgsql.10.0.3.nupkg.sha512",
-    "C:\\Users\\DX\\.nuget\\packages\\system.diagnostics.diagnosticsource\\9.0.11\\system.diagnostics.diagnosticsource.9.0.11.nupkg.sha512"
+    "C:\\Users\\DX\\.nuget\\packages\\microsoft.data.sqlite\\8.0.34\\microsoft.data.sqlite.8.0.34.nupkg.sha512",
+    "C:\\Users\\DX\\.nuget\\packages\\microsoft.data.sqlite.core\\8.0.34\\microsoft.data.sqlite.core.8.0.34.nupkg.sha512",
+    "C:\\Users\\DX\\.nuget\\packages\\sqlitepclraw.bundle_e_sqlite3\\2.1.13\\sqlitepclraw.bundle_e_sqlite3.2.1.13.nupkg.sha512",
+    "C:\\Users\\DX\\.nuget\\packages\\sqlitepclraw.core\\2.1.13\\sqlitepclraw.core.2.1.13.nupkg.sha512",
+    "C:\\Users\\DX\\.nuget\\packages\\sqlitepclraw.lib.e_sqlite3\\2.1.13\\sqlitepclraw.lib.e_sqlite3.2.1.13.nupkg.sha512",
+    "C:\\Users\\DX\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\2.1.13\\sqlitepclraw.provider.e_sqlite3.2.1.13.nupkg.sha512",
+    "C:\\Users\\DX\\.nuget\\packages\\system.memory\\4.5.3\\system.memory.4.5.3.nupkg.sha512",
+    "C:\\Users\\DX\\.nuget\\packages\\wpf-ui\\4.3.0\\wpf-ui.4.3.0.nupkg.sha512",
+    "C:\\Users\\DX\\.nuget\\packages\\wpf-ui.abstractions\\4.3.0\\wpf-ui.abstractions.4.3.0.nupkg.sha512"
   ],
   "logs": []
 }
