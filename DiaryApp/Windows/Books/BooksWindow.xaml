@@ -5,9 +5,14 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows"
         mc:Ignorable="d"
-        Title="Книги" Height="350" Width="800">
-    <Grid Background="#FCFCEE">
+        Title="Книги" Height="500" Width="1000">
+
+
+
+    <Grid Background="#dee2e6  ">
         <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
@@ -27,16 +32,15 @@
         GridLinesVisibility="None"
         HeadersVisibility="Column"
         RowHeight="40"
-        AlternatingRowBackground="Pink"
-        Background="White"
+        Background="#e9ecef"    
         BorderThickness="0"
-        HorizontalGridLinesBrush="Aqua"
+        ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
         Grid.Row="0" 
-        Grid.RowSpan="2" 
+        Grid.RowSpan="4" 
         Grid.ColumnSpan="3" 
         Width="auto" 
         Height="auto" 
-        Margin="25 0 25 0">
+        Margin="15 15 15 0">
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Название" Binding="{Binding name_book}" Width="*"/>
@@ -49,17 +53,17 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <Viewbox Stretch="Uniform" Grid.Row="2" Grid.ColumnSpan="3">
-            <Grid Width="800" Height="100">
+        <Viewbox Stretch="Uniform" Grid.Row="4" Grid.ColumnSpan="3">
+            <Grid Width="1000" Height="100">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Background="#5D76CB" Grid.Row="2" Grid.Column="0" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butAddNewBook" Content="Добавить" Click="butAddNewBook_Click"  ></Button>
-                <Button Background="#5D76CB" Grid.Row="2" Grid.Column="1" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butEditBook" Content="Изменить" Click="butEditBook_Click" ></Button>
-                <Button Background="Red" Grid.Row="2" Grid.Column="2" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butDeleteBook" Content="Удалить" Click="butDeleteBook_Click" ></Button>
+                <Button Background="#ced4da" Grid.Row="2" Grid.Column="0" Height="50" Width="150" FontSize="25" FontWeight="Medium"   x:Name="butAddNewBook" Content="Добавить" Click="butAddNewBook_Click" HorizontalAlignment="Center"></Button>
+                <Button Background="#ced4da" Grid.Row="2" Grid.Column="1" Height="50" Width="150" FontSize="25" FontWeight="Medium" x:Name="butEditBook" Content="Изменить" Click="butEditBook_Click" HorizontalAlignment="Center"></Button>
+                <Button Background="#ced4da" Foreground="#EF4444" Grid.Row="2" Grid.Column="2" Height="50" Width="150" FontSize="25" FontWeight="Medium" x:Name="butDeleteBook" Content="Удалить" Click="butDeleteBook_Click" HorizontalAlignment="Center"></Button>
 
             </Grid>
         </Viewbox>
