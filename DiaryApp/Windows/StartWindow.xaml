@@ -27,7 +27,7 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.ColumnSpan="3" Text="Добро пожаловать!"  FontSize="55" FontWeight="Bold" VerticalAlignment="Center"  HorizontalAlignment="Center"></TextBlock>
-                <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Text="Выберите категорию"  FontSize="45" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBlock>
+                <TextBlock Grid.Row="1" Grid.ColumnSpan="3" Text="Выберите категорию:"  FontSize="45" FontWeight="Bold" VerticalAlignment="Center" HorizontalAlignment="Center"></TextBlock>
 
             </Grid>
         </Viewbox>
