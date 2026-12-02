@@ -5,9 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows"
         mc:Ignorable="d"
-        Closed="Window_Closed"
-        Title="Игры" Height="450" Width="800">
-    <Grid>
+        Title="Игры" Height="350" Width="800">
+    <Grid Background="#FCFCEE">
         <Grid.RowDefinitions>
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
@@ -19,8 +18,35 @@
             <ColumnDefinition></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
-        <DataGrid Grid.Row="0" Grid.RowSpan="2" Grid.ColumnSpan="3" Background="Bisque" Width="auto" Height="auto" Margin="25 0 25 0">
+        <DataGrid 
+    x:Name="GamesGrid" 
+    AutoGenerateColumns="False" 
+    IsReadOnly="True" 
+    SelectionMode="Single"
+    CanUserAddRows="False"
+    GridLinesVisibility="None"
+    HeadersVisibility="Column"
+    RowHeight="40"
+    AlternatingRowBackground="Pink"
+    Background="White"
+    BorderThickness="0"
+    HorizontalGridLinesBrush="Aqua"
+    Grid.Row="0" 
+    Grid.RowSpan="2" 
+    Grid.ColumnSpan="3" 
+    Width="auto" 
+    Height="auto" 
+    Margin="25 0 25 0">
 
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Название" Binding="{Binding name_game}" Width="*"/>
+                <DataGridTextColumn Header="Студия" Binding="{Binding studio}" Width="*"/>
+                <DataGridTextColumn Header="Начало" Binding="{Binding start}" Width="*"/>
+                <DataGridTextColumn Header="Окончание" Binding="{Binding finish}" Width="*"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding status}" Width="*"/>
+                <DataGridTextColumn Header="Оценка" Binding="{Binding grade}" Width="*"/>
+                <DataGridTextColumn Header="Заметка" Binding="{Binding note}" Width="*"/>
+            </DataGrid.Columns>
         </DataGrid>
 
         <Viewbox Stretch="Uniform" Grid.Row="2" Grid.ColumnSpan="3">
@@ -31,9 +57,9 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Background="#5D76CB" Grid.Row="2" Grid.Column="0" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butAddNewGame" Content="Добавить" Click="butAddNewGame_Click" ></Button>
-                <Button Background="#5D76CB" Grid.Row="2" Grid.Column="1" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butEditGame" Content="Изменить" Click="butEditGame_Click" ></Button>
-                <Button Background="Red" Grid.Row="2" Grid.Column="2" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butDeleteGame" Content="Удалить" Click="butDeleteGame_Click" ></Button>
+                <Button Background="#5D76CB" Grid.Row="2" Grid.Column="0" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butAddNewGame" Content="Добавить" Click="butAddNewGame_Click"   ></Button>
+                <Button Background="#5D76CB" Grid.Row="2" Grid.Column="1" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butEditGame" Content="Изменить" Click="butEditGame_Click"></Button>
+                <Button Background="Red" Grid.Row="2" Grid.Column="2" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butDeleteGame" Content="Удалить" Click="butDeleteGame_Click"></Button>
 
             </Grid>
         </Viewbox>
