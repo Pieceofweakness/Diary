@@ -44,31 +44,12 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AddAndEditBookWindow.xaml.cs",
-              "DocumentMoniker": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Books\\AddAndEditBookWindow.xaml.cs",
-              "RelativeDocumentMoniker": "Windows\\Books\\AddAndEditBookWindow.xaml.cs",
-              "ToolTip": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Books\\AddAndEditBookWindow.xaml.cs",
-              "RelativeToolTip": "Windows\\Books\\AddAndEditBookWindow.xaml.cs",
-              "ViewState": "AgIAADkAAAAAAAAAAAAkwOIAAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T10:12:38.548Z",
-              "EditorCaption": ""
-            }
-          ]
-        },
-        {
-          "DockedWidth": 297,
-          "SelectedChildIndex": 0,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AddAndEditFilmWindow.xaml.cs",
-              "DocumentMoniker": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Films\\AddAndEditFilmWindow.xaml.cs",
-              "RelativeDocumentMoniker": "Windows\\Films\\AddAndEditFilmWindow.xaml.cs",
-              "ToolTip": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Films\\AddAndEditFilmWindow.xaml.cs",
-              "RelativeToolTip": "Windows\\Films\\AddAndEditFilmWindow.xaml.cs",
-              "ViewState": "AgIAADEAAAAAAAAAAAAQwD4AAABJAAAAAAAAAA==",
+              "Title": "StartWindow.xaml.cs",
+              "DocumentMoniker": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\StartWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Windows\\StartWindow.xaml.cs",
+              "ToolTip": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\StartWindow.xaml.cs",
+              "RelativeToolTip": "Windows\\StartWindow.xaml.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAzwDEAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-28T10:48:29.399Z",
               "EditorCaption": ""
