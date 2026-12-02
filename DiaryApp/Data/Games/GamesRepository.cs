@@ -28,7 +28,8 @@ namespace DiaryApp.Data.Games
             {
                 conn.Open();
                 string sql = @"INSERT INTO games(name_game,studio,start,finish,status,grade,note)
-                             VALUES (@name_game,@studio,@start,@finish,@status,@grade,@note)";
+                             VALUES (@name_game,@studio,@start,@finish,@status,@grade,@note)
+                             RETURNING id_game";
 
                 
                 int newId = conn.ExecuteScalar<int>(sql, new
