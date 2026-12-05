@@ -4,27 +4,29 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
         Title="Книги" Height="500" Width="1000">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="35" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0"/>
+    </shell:WindowChrome.WindowChrome>
+
+
     <Window.Resources>
-        <!-- Стиль для выделения цветом только текста статуса -->
         <Style x:Key="StatusCellStyle" TargetType="TextBlock">
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="#333333"/>
-            <!-- Обычный цвет -->
 
             <Style.Triggers>
-                <!-- Красный для брошенных -->
                 <DataTrigger Binding="{Binding status}" Value="Брошена">
                     <Setter Property="Foreground" Value="#EF4444"/>
                 </DataTrigger>
 
-                <!-- Зеленый для завершенных -->
                 <DataTrigger Binding="{Binding status}" Value="Завершена">
                     <Setter Property="Foreground" Value="#10B981"/>
                 </DataTrigger>
 
-                <!-- Оранжевый для тех, что в процессе -->
                 <DataTrigger Binding="{Binding status}" Value="В процессе">
                     <Setter Property="Foreground" Value="#F59E0B"/>
                 </DataTrigger>
@@ -35,7 +37,7 @@
 
     <Grid Background="#dee2e6  ">
         <Grid.RowDefinitions>
-            <RowDefinition></RowDefinition>
+            <RowDefinition Height="40"></RowDefinition>
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
@@ -47,10 +49,75 @@
             <ColumnDefinition></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
+        <Grid Grid.Row="0" Background="#f8f9fa" Grid.ColumnSpan="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                <TextBlock Text="Книги" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <!-- Свернуть -->
+                <Button x:Name="btnMinimize" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnMinimize_Click" ToolTip="Свернуть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Path Data="M 0 5 L 10 5" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#ced4da"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Развернуть -->
+                <Button x:Name="btnMaximize" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnMaximize_Click" ToolTip="Развернуть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Rectangle Width="10" Height="10" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#ced4da"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Закрыть -->
+                <Button x:Name="btnClose" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnClose_Click" ToolTip="Закрыть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Path x:Name="path" Data="M 0 0 L 10 10 M 10 0 L 0 10" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#E81123"/>
+                                    <Setter TargetName="path" Property="Stroke" Value="White"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+
         <DataGrid 
         x:Name="BooksGrid" 
         AutoGenerateColumns="False" 
-        IsReadOnly="True" 
+        IsReadOnly="True"
+        MouseDoubleClick="BooksGrid_MouseDoubleClick"
         SelectionMode="Single"
         CanUserAddRows="False"
         GridLinesVisibility="None"
@@ -59,8 +126,8 @@
         Background="#e9ecef"    
         BorderThickness="0"
         ScrollViewer.HorizontalScrollBarVisibility="Disabled" 
-        Grid.Row="0" 
-        Grid.RowSpan="4" 
+        Grid.Row="1" 
+        Grid.RowSpan="3" 
         Grid.ColumnSpan="3" 
         Width="auto" 
         Height="auto" 
@@ -95,7 +162,6 @@
                 </Grid.ColumnDefinitions>
 
                 <Button BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da" Grid.Row="2" Grid.Column="0" Height="60" Width="170" FontSize="27" FontWeight="Medium"   x:Name="butAddNewBook" Content="Добавить" Click="butAddNewBook_Click" HorizontalAlignment="Center"></Button>
-                <Button BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da" Grid.Row="2" Grid.Column="1" Height="60" Width="170" FontSize="27" FontWeight="Medium" x:Name="butEditBook" Content="Изменить" Click="butEditBook_Click" HorizontalAlignment="Center"></Button>
                 <Button BorderBrush="#DC3545" BorderThickness="2" Background="#ced4da" Foreground="#DC3545" Grid.Row="2" Grid.Column="2" Height="60" Width="170" FontSize="27" FontWeight="Medium" x:Name="butDeleteBook" Content="Удалить" Click="butDeleteBook_Click" HorizontalAlignment="Center"></Button>
                 
 
