@@ -3,8 +3,20 @@
   "WorkspaceRootPath": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|d:\\\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\c#\\diary\\diaryapp\\windows\\startwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
-      "RelativeMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|solutionrelative:windows\\startwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+      "AbsoluteMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|d:\\\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\c#\\diary\\diaryapp\\windows\\films\\filmswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|solutionrelative:windows\\films\\filmswindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|d:\\\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\c#\\diary\\diaryapp\\windows\\books\\bookswindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|solutionrelative:windows\\books\\bookswindow.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|d:\\\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\c#\\diary\\diaryapp\\windows\\films\\filmswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|solutionrelative:windows\\films\\filmswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|d:\\\u043E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\c#\\diary\\diaryapp\\windows\\books\\bookswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
+      "RelativeMoniker": "D:0:0:{0D45EFFB-577D-47AE-ABCE-7D0A612DA011}|DiaryApp.csproj|solutionrelative:windows\\books\\bookswindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}"
     }
   ],
   "DocumentGroupContainers": [
@@ -13,8 +25,8 @@
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedWidth": 235,
-          "SelectedChildIndex": 4,
+          "DockedWidth": 176,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Bookmark",
@@ -34,14 +46,58 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "StartWindow.xaml",
-              "DocumentMoniker": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\StartWindow.xaml",
-              "RelativeDocumentMoniker": "Windows\\StartWindow.xaml",
-              "ToolTip": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\StartWindow.xaml",
-              "RelativeToolTip": "Windows\\StartWindow.xaml",
+              "DocumentIndex": 3,
+              "Title": "BooksWindow.xaml",
+              "DocumentMoniker": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Books\\BooksWindow.xaml",
+              "RelativeDocumentMoniker": "Windows\\Books\\BooksWindow.xaml",
+              "ToolTip": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Books\\BooksWindow.xaml",
+              "RelativeToolTip": "Windows\\Books\\BooksWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-12-05T11:53:38.996Z",
+              "WhenOpened": "2026-12-05T12:02:44.833Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "BooksWindow.xaml.cs",
+              "DocumentMoniker": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Books\\BooksWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Windows\\Books\\BooksWindow.xaml.cs",
+              "ToolTip": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Books\\BooksWindow.xaml.cs",
+              "RelativeToolTip": "Windows\\Books\\BooksWindow.xaml.cs",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAQwDcAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T12:12:40.892Z",
+              "EditorCaption": ""
+            }
+          ]
+        },
+        {
+          "DockedWidth": 247,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FilmsWindow.xaml.cs",
+              "DocumentMoniker": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Films\\FilmsWindow.xaml.cs",
+              "RelativeDocumentMoniker": "Windows\\Films\\FilmsWindow.xaml.cs",
+              "ToolTip": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Films\\FilmsWindow.xaml.cs",
+              "RelativeToolTip": "Windows\\Films\\FilmsWindow.xaml.cs",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAiwDEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T12:25:02.062Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "FilmsWindow.xaml",
+              "DocumentMoniker": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Films\\FilmsWindow.xaml",
+              "RelativeDocumentMoniker": "Windows\\Films\\FilmsWindow.xaml",
+              "ToolTip": "D:\\\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435\\C#\\Diary\\DiaryApp\\Windows\\Films\\FilmsWindow.xaml",
+              "RelativeToolTip": "Windows\\Films\\FilmsWindow.xaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2026-12-05T12:20:48.394Z",
               "EditorCaption": ""
             }
           ]

@@ -49,16 +49,21 @@ namespace DiaryApp.Windows
             }
         }
 
-        private void butEditGame_Click(object sender, RoutedEventArgs e)
+        private void GamesGrid_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            if (GamesGrid.SelectedItem is Game selectedGame)
+            if (e.OriginalSource is DependencyObject depObj)
             {
-                AddAndEditGameWindow editGame = new AddAndEditGameWindow(false, selectedGame);
-                editGame.ShowDialog();
+                var row = FindParent<DataGridRow>(depObj);
 
-                if (editGame.ResultGame != null)
+                if (row != null && row.Item is Game selectedGame)
                 {
-                    GamesGrid.Items.Refresh();
+                    AddAndEditGameWindow editGame = new AddAndEditGameWindow(false, selectedGame);
+                    editGame.ShowDialog();
+
+                    if (editGame.ResultGame != null)
+                    {
+                        GamesGrid.Items.Refresh();
+                    }
                 }
             }
         }
@@ -91,6 +96,33 @@ namespace DiaryApp.Windows
                 MessageBox.Show("Сначала выберите игру для удаления");
             }
         }
+
+        private void btnMinimize_Click(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = WindowState.Minimized;
+        }
+
+        private void btnMaximize_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.WindowState == WindowState.Maximized) this.WindowState = WindowState.Normal;
+            else this.WindowState = WindowState.Maximized;
+        }
+
+        private void btnClose_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        private static T FindParent<T>(DependencyObject child) where T : DependencyObject
+        {
+            DependencyObject parentObject = VisualTreeHelper.GetParent(child);
+            if (parentObject == null) return null;
+
+            if (parentObject is T parent) return parent;
+            return FindParent<T>(parentObject);
+        }
+
+
     }
 
 }

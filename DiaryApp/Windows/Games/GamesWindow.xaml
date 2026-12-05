@@ -4,10 +4,39 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
-        Title="Игры" Height="350" Width="800">
-    <Grid Background="#FCFCEE">
+        Title="Игры" Height="500" Width="1000">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="35" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <Style x:Key="StatusCellStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#333333"/>
+
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding status}" Value="Брошена">
+                    <Setter Property="Foreground" Value="#EF4444"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding status}" Value="Завершена">
+                    <Setter Property="Foreground" Value="#10B981"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding status}" Value="В процессе">
+                    <Setter Property="Foreground" Value="#F59E0B"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#dee2e6">
         <Grid.RowDefinitions>
+            <RowDefinition Height="40"></RowDefinition>
+            <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
@@ -18,48 +47,119 @@
             <ColumnDefinition></ColumnDefinition>
         </Grid.ColumnDefinitions>
 
+        <Grid Grid.Row="0" Background="#f8f9fa" Grid.ColumnSpan="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                <TextBlock Text="Игры" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <!-- Свернуть -->
+                <Button x:Name="btnMinimize" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnMinimize_Click" ToolTip="Свернуть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Path Data="M 0 5 L 10 5" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#ced4da"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Развернуть -->
+                <Button x:Name="btnMaximize" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnMaximize_Click" ToolTip="Развернуть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Rectangle Width="10" Height="10" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#ced4da"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Закрыть -->
+                <Button x:Name="btnClose" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnClose_Click" ToolTip="Закрыть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Path x:Name="path" Data="M 0 0 L 10 10 M 10 0 L 0 10" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#E81123"/>
+                                    <Setter TargetName="path" Property="Stroke" Value="White"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+
         <DataGrid 
     x:Name="GamesGrid" 
     AutoGenerateColumns="False" 
-    IsReadOnly="True" 
+    IsReadOnly="True"
+    MouseDoubleClick="GamesGrid_MouseDoubleClick"
     SelectionMode="Single"
     CanUserAddRows="False"
     GridLinesVisibility="None"
     HeadersVisibility="Column"
     RowHeight="40"
-    AlternatingRowBackground="Pink"
-    Background="White"
+    Background="#e9ecef"
     BorderThickness="0"
-    HorizontalGridLinesBrush="Aqua"
-    Grid.Row="0" 
-    Grid.RowSpan="2" 
+    ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+    Grid.Row="1" 
+    Grid.RowSpan="3" 
     Grid.ColumnSpan="3" 
     Width="auto" 
     Height="auto" 
-    Margin="25 0 25 0">
+    Margin="15 15 15 0">
 
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Название" Binding="{Binding name_game}" Width="*"/>
                 <DataGridTextColumn Header="Студия" Binding="{Binding studio}" Width="*"/>
                 <DataGridTextColumn Header="Начало" Binding="{Binding start}" Width="*"/>
                 <DataGridTextColumn Header="Окончание" Binding="{Binding finish}" Width="*"/>
-                <DataGridTextColumn Header="Статус" Binding="{Binding status}" Width="*"/>
+                
+                <DataGridTemplateColumn Header="Статус" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding status}" Style="{StaticResource StatusCellStyle}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
                 <DataGridTextColumn Header="Оценка" Binding="{Binding grade}" Width="*"/>
                 <DataGridTextColumn Header="Заметка" Binding="{Binding note}" Width="*"/>
             </DataGrid.Columns>
         </DataGrid>
 
-        <Viewbox Stretch="Uniform" Grid.Row="2" Grid.ColumnSpan="3">
-            <Grid Width="800" Height="100">
+        <Viewbox Stretch="Uniform" Grid.Row="4" Grid.ColumnSpan="3">
+            <Grid Width="1000" Height="100">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Background="#5D76CB" Grid.Row="2" Grid.Column="0" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butAddNewGame" Content="Добавить" Click="butAddNewGame_Click"   ></Button>
-                <Button Background="#5D76CB" Grid.Row="2" Grid.Column="1" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butEditGame" Content="Изменить" Click="butEditGame_Click"></Button>
-                <Button Background="Red" Grid.Row="2" Grid.Column="2" Height="80" Width="130" FontSize="25" FontWeight="Bold" x:Name="butDeleteGame" Content="Удалить" Click="butDeleteGame_Click"></Button>
+                <Button BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da" Grid.Row="2" Grid.Column="0" Height="60" Width="170" FontSize="27" FontWeight="Medium" x:Name="butAddNewGame" Content="Добавить" Click="butAddNewGame_Click" HorizontalAlignment="Center"></Button>
+                <Button BorderBrush="#DC3545" BorderThickness="2" Background="#ced4da" Foreground="#DC3545" Grid.Row="2" Grid.Column="2" Height="60" Width="170" FontSize="27" FontWeight="Medium" x:Name="butDeleteGame" Content="Удалить" Click="butDeleteGame_Click" HorizontalAlignment="Center"></Button>
 
             </Grid>
         </Viewbox>

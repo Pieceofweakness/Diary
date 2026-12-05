@@ -49,21 +49,6 @@ namespace DiaryApp.Windows
             }
         }
 
-        private void butEditFilm_Click(object sender, RoutedEventArgs e)
-        {
-            if (FilmsGrid.SelectedItem is Film selectedFilm)
-            {
-                AddAndEditFilmWindow editFilm = new AddAndEditFilmWindow(false, selectedFilm);
-                editFilm.ShowDialog();
-
-                if (editFilm.ResultFilm != null)
-                {
-                    FilmsGrid.Items.Refresh();
-                }
-
-            }
-        }
-
         private void butDeleteFilm_Click(object sender, RoutedEventArgs e)
         {
             if (FilmsGrid.SelectedItem is Film selectedFilm)
@@ -93,6 +78,51 @@ namespace DiaryApp.Windows
                 MessageBox.Show("Сначала выберите фильм для удаления");
             }
         }
+
+        private void btnMinimize_Click(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = WindowState.Minimized;
+        }
+
+        private void btnMaximize_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.WindowState == WindowState.Maximized) this.WindowState = WindowState.Normal;
+            else this.WindowState = WindowState.Maximized;
+        }
+
+        private void btnClose_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+        private void FilmsGrid_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            if (e.OriginalSource is DependencyObject depObj)
+            {
+                var row = FindParent<DataGridRow>(depObj);
+
+                if (row != null && row.Item is Film selectedFilm)
+                {
+                    AddAndEditFilmWindow editFilm = new AddAndEditFilmWindow(false, selectedFilm);
+                    editFilm.ShowDialog();
+
+                    if (editFilm.ResultFilm != null)
+                    {
+                        FilmsGrid.Items.Refresh();
+                    }
+                }
+            }
+        }
+
+        private static T FindParent<T>(DependencyObject child) where T : DependencyObject
+        {
+            DependencyObject parentObject = VisualTreeHelper.GetParent(child);
+            if (parentObject == null) return null;
+
+            if (parentObject is T parent) return parent;
+            return FindParent<T>(parentObject);
+        }
+
 
     }
 }
