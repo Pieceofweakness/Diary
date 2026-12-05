@@ -6,7 +6,31 @@
         xmlns:local="clr-namespace:DiaryApp.Windows"
         mc:Ignorable="d"
         Title="Книги" Height="500" Width="1000">
+    <Window.Resources>
+        <!-- Стиль для выделения цветом только текста статуса -->
+        <Style x:Key="StatusCellStyle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <!-- Обычный цвет -->
 
+            <Style.Triggers>
+                <!-- Красный для брошенных -->
+                <DataTrigger Binding="{Binding status}" Value="Брошена">
+                    <Setter Property="Foreground" Value="#EF4444"/>
+                </DataTrigger>
+
+                <!-- Зеленый для завершенных -->
+                <DataTrigger Binding="{Binding status}" Value="Завершена">
+                    <Setter Property="Foreground" Value="#10B981"/>
+                </DataTrigger>
+
+                <!-- Оранжевый для тех, что в процессе -->
+                <DataTrigger Binding="{Binding status}" Value="В процессе">
+                    <Setter Property="Foreground" Value="#F59E0B"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
 
 
     <Grid Background="#dee2e6  ">
@@ -47,7 +71,16 @@
                 <DataGridTextColumn Header="Автор" Binding="{Binding author}" Width="*"/>
                 <DataGridTextColumn Header="Начало" Binding="{Binding start}" Width="*"/>
                 <DataGridTextColumn Header="Окончание" Binding="{Binding finish}" Width="*"/>
-                <DataGridTextColumn Header="Статус" Binding="{Binding status}" Width="*"/>
+
+                <DataGridTemplateColumn Header="Статус" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding status}" Style="{StaticResource StatusCellStyle}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+
                 <DataGridTextColumn Header="Оценка" Binding="{Binding grade}" Width="*"/>
                 <DataGridTextColumn Header="Заметка" Binding="{Binding note}" Width="*"/>
             </DataGrid.Columns>
@@ -61,9 +94,10 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Background="#ced4da" Grid.Row="2" Grid.Column="0" Height="50" Width="150" FontSize="25" FontWeight="Medium"   x:Name="butAddNewBook" Content="Добавить" Click="butAddNewBook_Click" HorizontalAlignment="Center"></Button>
-                <Button Background="#ced4da" Grid.Row="2" Grid.Column="1" Height="50" Width="150" FontSize="25" FontWeight="Medium" x:Name="butEditBook" Content="Изменить" Click="butEditBook_Click" HorizontalAlignment="Center"></Button>
-                <Button Background="#ced4da" Foreground="#EF4444" Grid.Row="2" Grid.Column="2" Height="50" Width="150" FontSize="25" FontWeight="Medium" x:Name="butDeleteBook" Content="Удалить" Click="butDeleteBook_Click" HorizontalAlignment="Center"></Button>
+                <Button BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da" Grid.Row="2" Grid.Column="0" Height="60" Width="170" FontSize="27" FontWeight="Medium"   x:Name="butAddNewBook" Content="Добавить" Click="butAddNewBook_Click" HorizontalAlignment="Center"></Button>
+                <Button BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da" Grid.Row="2" Grid.Column="1" Height="60" Width="170" FontSize="27" FontWeight="Medium" x:Name="butEditBook" Content="Изменить" Click="butEditBook_Click" HorizontalAlignment="Center"></Button>
+                <Button BorderBrush="#DC3545" BorderThickness="2" Background="#ced4da" Foreground="#DC3545" Grid.Row="2" Grid.Column="2" Height="60" Width="170" FontSize="27" FontWeight="Medium" x:Name="butDeleteBook" Content="Удалить" Click="butDeleteBook_Click" HorizontalAlignment="Center"></Button>
+                
 
             </Grid>
         </Viewbox>
