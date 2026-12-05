@@ -4,11 +4,18 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
         FontFamily="Tahoma"
         Title="Начальное окно" Height="200" Width="400">
-    <Grid Background="#FCFCEE">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="35" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Grid Background="#dee2e6">
         <Grid.RowDefinitions>
+            <RowDefinition Height="30"></RowDefinition>
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
@@ -17,9 +24,74 @@
             <ColumnDefinition></ColumnDefinition>
             <ColumnDefinition></ColumnDefinition>
         </Grid.ColumnDefinitions>
-        
 
-        <Viewbox Stretch="Uniform" Grid.Row="0" Grid.ColumnSpan="3">
+        <Grid Grid.Row="0" Background="#f8f9fa" Grid.ColumnSpan="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                <TextBlock Text="Начальное окно" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <!-- Свернуть -->
+                <Button x:Name="btnMinimize" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnMinimize_Click" ToolTip="Свернуть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Path Data="M 0 5 L 10 5" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#ced4da"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Развернуть -->
+                <Button x:Name="btnMaximize" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnMaximize_Click" ToolTip="Развернуть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Rectangle Width="10" Height="10" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#ced4da"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <!-- Закрыть -->
+                <Button x:Name="btnClose" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnClose_Click" ToolTip="Закрыть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Path x:Name="path" Data="M 0 0 L 10 10 M 10 0 L 0 10" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#E81123"/>
+                                    <Setter TargetName="path" Property="Stroke" Value="White"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+
+
+
+        <Viewbox Stretch="Uniform" Grid.Row="1" Grid.ColumnSpan="3">
             <Grid Width="900" Height="200">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
@@ -32,7 +104,7 @@
             </Grid>
         </Viewbox>
         
-        <Viewbox Stretch="Uniform" Grid.Row="1" Grid.ColumnSpan="3">
+        <Viewbox Stretch="Uniform" Grid.Row="2" Grid.ColumnSpan="3">
             <Grid Width="800" Height="100">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -40,9 +112,9 @@
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Background="#5D76CB" FontSize="35" FontWeight="Bold" Grid.Column="0" Grid.Row="2" Height="100" Width="200" x:Name="filmsBut" Content="Фильмы" Click="filmsBut_Click" HorizontalAlignment="Center"></Button>
-                <Button Background="#5D76CB" FontSize="35" FontWeight="Bold" Grid.Column="1" Grid.Row="2" Height="100" Width="200" x:Name="gamesBut" Content="Игры" Click="gamesBut_Click" HorizontalAlignment="Center"></Button>
-                <Button Background="#5D76CB" FontSize="35" FontWeight="Bold" Grid.Column="2" Grid.Row="2" Height="100" Width="200" x:Name="booksBut" Content="Книги" Click="booksBut_Click" HorizontalAlignment="Center"></Button>
+                <Button BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da" FontSize="35" FontWeight="Medium" Grid.Column="0" Grid.Row="2" Height="100" Width="200" x:Name="filmsBut" Content="Фильмы" Click="filmsBut_Click" HorizontalAlignment="Center"></Button>
+                <Button BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da" FontSize="35" FontWeight="Medium" Grid.Column="1" Grid.Row="2" Height="100" Width="200" x:Name="gamesBut" Content="Игры" Click="gamesBut_Click" HorizontalAlignment="Center"></Button>
+                <Button BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da" FontSize="35" FontWeight="Medium" Grid.Column="2" Grid.Row="2" Height="100" Width="200" x:Name="booksBut" Content="Книги" Click="booksBut_Click" HorizontalAlignment="Center"></Button>
             </Grid>
         </Viewbox>
 

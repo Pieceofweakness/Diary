@@ -35,7 +35,7 @@
     </Window.Resources>
 
 
-    <Grid Background="#dee2e6  ">
+    <Grid Background="#dee2e6">
         <Grid.RowDefinitions>
             <RowDefinition Height="40"></RowDefinition>
             <RowDefinition></RowDefinition>
