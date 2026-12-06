@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows.Games"
         mc:Ignorable="d"
-        Title="Игры" Height="500" Width="350">
+        Title="Игры" Height="500" Width="350"
+        WindowStartupLocation="CenterScreen">
     <Grid Background="#FCFCEE">
 
         <Viewbox Stretch="Uniform" Margin="10">

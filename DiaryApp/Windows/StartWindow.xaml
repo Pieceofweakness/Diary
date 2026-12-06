@@ -7,7 +7,8 @@
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
         FontFamily="Tahoma"
-        Title="Начальное окно" Height="200" Width="400">
+        Title="Начальное окно" Height="200" Width="400"
+        WindowStartupLocation="CenterScreen">
 
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="35" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0"/>

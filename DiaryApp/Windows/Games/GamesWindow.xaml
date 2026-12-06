@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:DiaryApp.Windows"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
-        Title="Игры" Height="500" Width="1000">
+        Title="Игры" Height="500" Width="1000"
+        WindowStartupLocation="CenterScreen">
 
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome CaptionHeight="35" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0"/>
