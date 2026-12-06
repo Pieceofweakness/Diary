@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:DiaryApp.Windows.Films"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
+        Icon="/MainIcon.ico"
         Title="Фильмы" Height="520" Width="400"
         WindowStartupLocation="CenterScreen">
 
