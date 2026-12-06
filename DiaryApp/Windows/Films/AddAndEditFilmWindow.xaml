@@ -117,10 +117,10 @@
             </ComboBox>
 
 
-            <TextBlock Grid.Row="5" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10">Оценка</TextBlock>
+            <TextBlock Grid.Row="5" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10">Оценка</TextBlock>
             <Slider x:Name="slidGradeFilm" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Minimum="0" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,0,0,10" AutoToolTipPlacement="TopLeft" ></Slider>
 
-            <TextBlock Grid.Row="6" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Top" Margin="0,5,0,0">Заметка</TextBlock>
+            <TextBlock Grid.Row="6" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Top" Margin="0,5,0,0">Заметка</TextBlock>
             <TextBox x:Name="txtNoteFilm" Grid.Row="6" Grid.Column="1" Background="White" BorderBrush="#ced4da" BorderThickness="1" Padding="5" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"></TextBox>
 
 

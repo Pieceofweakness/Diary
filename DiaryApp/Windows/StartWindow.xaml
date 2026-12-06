@@ -6,7 +6,6 @@
         xmlns:local="clr-namespace:DiaryApp.Windows"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
-        FontFamily="Tahoma"
         Icon="/MainIcon.ico"
         Title="Начальное окно" Height="200" Width="400"
         WindowStartupLocation="CenterScreen">

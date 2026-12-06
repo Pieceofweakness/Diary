@@ -114,10 +114,10 @@
                 <ComboBoxItem>Завершена</ComboBoxItem>
             </ComboBox>
 
-            <TextBlock Grid.Row="5" Text="Оценка" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Grid.Row="5" Text="Оценка" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10"/>
             <Slider x:Name="slidGradeBook" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Minimum="0" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,0,0,10" AutoToolTipPlacement="TopLeft"/>
 
-            <TextBlock Grid.Row="6" Text="Заметка" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Top" Margin="0,5,0,0"/>
+            <TextBlock Grid.Row="6" Text="Заметка" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Top" Margin="0,5,0,0"/>
             <TextBox x:Name="txtNoteBook" Grid.Row="6" Grid.Column="1" Background="White" BorderBrush="#ced4da" BorderThickness="1" Padding="5" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
 
             <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,15,0,0">
