@@ -38,11 +38,13 @@ namespace DiaryApp.Windows.Games
             if (newGame)
             {
                 Title = "Добавление новой игры";
+                txtTitle.Text = "Новая игра";
                 butAddOrSave.Content = "Добавить";
             }
             else
             {
                 Title = "Редактирование игры";
+                txtTitle.Text = "Редактирование";
                 butAddOrSave.Content = "Изменить";
 
                 if (editingGame != null)
@@ -193,7 +195,21 @@ namespace DiaryApp.Windows.Games
         }
 
 
+        private void btnMinimize_Click(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = WindowState.Minimized;
+        }
 
+        private void btnMaximize_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.WindowState == WindowState.Maximized) this.WindowState = WindowState.Normal;
+            else this.WindowState = WindowState.Maximized;
+        }
+
+        private void btnClose_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
 
 
     }

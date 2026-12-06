@@ -4,65 +4,138 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiaryApp.Windows.Films"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         mc:Ignorable="d"
-        Title="Фильмы" Height="500" Width="350"
+        Title="Фильмы" Height="520" Width="400"
         WindowStartupLocation="CenterScreen">
-    <Grid Background="#FCFCEE">
 
-        <Viewbox Stretch="Uniform" Margin="10">
-            <Grid Width="250" Height="350">
-                <Grid.RowDefinitions>
-                    <RowDefinition></RowDefinition>
-                    <RowDefinition></RowDefinition>
-                    <RowDefinition></RowDefinition>
-                    <RowDefinition></RowDefinition>
-                    <RowDefinition></RowDefinition>
-                    <RowDefinition></RowDefinition>
-                    <RowDefinition Height="100"></RowDefinition>
-                    <RowDefinition></RowDefinition>
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="35" ResizeBorderThickness="5" GlassFrameThickness="0" CornerRadius="0"/>
+    </shell:WindowChrome.WindowChrome>
 
-                </Grid.RowDefinitions>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="100"></ColumnDefinition>
-                    <ColumnDefinition></ColumnDefinition>
-                </Grid.ColumnDefinitions>
+    <Grid Background="#dee2e6">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#f8f9fa">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0,0,0">
+                <TextBlock x:Name="txtTitle" Text="Книга" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="btnMinimize" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnMinimize_Click" ToolTip="Свернуть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Path Data="M 0 5 L 10 5" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#ced4da"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button x:Name="btnMaximize" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnMaximize_Click" ToolTip="Развернуть" Visibility="Collapsed" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Rectangle Width="10" Height="10" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#ced4da"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button x:Name="btnClose" Width="46" Height="40" Background="Transparent" BorderThickness="0" Click="btnClose_Click" ToolTip="Закрыть" shell:WindowChrome.IsHitTestVisibleInChrome="True">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bg" Background="{TemplateBinding Background}">
+                                <Path x:Name="path" Data="M 0 0 L 10 10 M 10 0 L 0 10" Stroke="#333333" StrokeThickness="1" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bg" Property="Background" Value="#E81123"/>
+                                    <Setter TargetName="path" Property="Stroke" Value="White"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+
+        <Grid Grid.Row="1" Margin="15">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="80"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10" >Название</TextBlock>
+            <TextBox x:Name="txtNameFilm" Grid.Row="0" Grid.Column="1" Background="White" BorderBrush="#ced4da" BorderThickness="1" Padding="5" Margin="0,0,0,10" FontSize="14"></TextBox>
+
+            <TextBlock Grid.Row="1" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10">Режиссер</TextBlock>
+            <TextBox x:Name="txtDirectorFilm" Grid.Row="1" Grid.Column="1" Background="White" BorderBrush="#ced4da" BorderThickness="1" Padding="5" Margin="0,0,0,10" FontSize="14"></TextBox>
+
+            <TextBlock Grid.Row="2" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10">Начало</TextBlock>
+            <DatePicker x:Name="dateStartFilm" Grid.Row="2" Grid.Column="1" Background="White" BorderBrush="#ced4da" BorderThickness="1" Margin="0,0,0,10"></DatePicker>
+
+
+            <TextBlock Grid.Row="3" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10">Конец</TextBlock>
+            <DatePicker x:Name="dateFinishFilm" Grid.Row="3" Grid.Column="1" Background="White" BorderBrush="#ced4da" BorderThickness="1" Margin="0,0,0,10" ></DatePicker>
+
+            <TextBlock Grid.Row="4" FontSize="14" FontWeight="Medium" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10">Статус</TextBlock>
+            <ComboBox x:Name="cmbStatusFilm" Grid.Row="4" Grid.Column="1" Background="White" BorderBrush="#ced4da" BorderThickness="1" Padding="5" Margin="0,0,0,10" FontSize="14" >
+                <ComboBoxItem>В процессе</ComboBoxItem>
+                <ComboBoxItem>Брошен</ComboBoxItem>
+                <ComboBoxItem>Завершен</ComboBoxItem>
+            </ComboBox>
+
+
+            <TextBlock Grid.Row="5" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Center" Margin="0,0,0,10">Оценка</TextBlock>
+            <Slider x:Name="slidGradeFilm" Grid.Row="5" Grid.Column="1" VerticalAlignment="Center" Minimum="0" Maximum="10" TickFrequency="1" IsSnapToTickEnabled="True" Margin="0,0,0,10" AutoToolTipPlacement="TopLeft" ></Slider>
+
+            <TextBlock Grid.Row="6" FontSize="14" FontWeight="SemiBold" Foreground="#333333" VerticalAlignment="Top" Margin="0,5,0,0">Заметка</TextBlock>
+            <TextBox x:Name="txtNoteFilm" Grid.Row="6" Grid.Column="1" Background="White" BorderBrush="#ced4da" BorderThickness="1" Padding="5" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"></TextBox>
 
 
 
-                <TextBlock Grid.Row="0" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" >Название</TextBlock>
-                <TextBox x:Name="txtNameFilm" Grid.Row="0" Grid.Column="1" Background="White"  VerticalAlignment="Center"></TextBox>
+            <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,15,0,0">
 
-                <TextBlock Grid.Row="1" FontSize="15" FontWeight="Bold" VerticalAlignment="Center">Режиссер</TextBlock>
-                <TextBox x:Name="txtDirectorFilm" Grid.Row="1" Grid.Column="1" Background="White" VerticalAlignment="Center"></TextBox>
-
-                <TextBlock Grid.Row="2" FontSize="15" FontWeight="Bold" VerticalAlignment="Center">Начало</TextBlock>
-                <DatePicker x:Name="dateStartFilm" Grid.Row="2" Grid.Column="1" VerticalAlignment="Center"></DatePicker>
-
-
-                <TextBlock Grid.Row="3" FontSize="15" FontWeight="Bold" VerticalAlignment="Center">Конец</TextBlock>
-                <DatePicker x:Name="dateFinishFilm" Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" ></DatePicker>
-
-                <TextBlock Grid.Row="4" FontSize="15" FontWeight="Bold"  VerticalAlignment="Center">Статус</TextBlock>
-                <ComboBox x:Name="cmbStatusFilm" Grid.Row="4" Grid.Column="1" Background="White" VerticalAlignment="Center" >
-                    <ComboBoxItem>В процессе</ComboBoxItem>
-                    <ComboBoxItem>Брошен</ComboBoxItem>
-                    <ComboBoxItem>Завершен</ComboBoxItem>
-                </ComboBox>
-
-
-                <TextBlock Grid.Row="5" FontSize="15" FontWeight="Bold"  VerticalAlignment="Center">Оценка</TextBlock>
-                <Slider x:Name="slidGradeFilm" Grid.Row="5" Grid.Column="1" Background="White" VerticalAlignment="Center" Value="0" Minimum="0" Maximum="10" AutoToolTipPlacement="TopLeft"  AutoToolTipPrecision="1" ></Slider>
-
-                <TextBlock Grid.Row="6" FontSize="15" FontWeight="Bold" Margin="0 5 0 0">Заметка</TextBlock>
-                <TextBox x:Name="txtNoteFilm" Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Background="White" Margin="0 30 0 10" TextWrapping="Wrap"></TextBox>
+                <Button x:Name="butAddOrSave" Width="120" Height="40" Margin="0,0,50,0" Content="Добавить" Click="butAddOrSave_Click" FontSize="16" FontWeight="Medium" BorderBrush="#6C757D" BorderThickness="2" Background="#ced4da"></Button>
+                <Button x:Name="butCancel" Width="120" Height="40" Margin="0,0,0,0" Content="Отмена" Click="butCancel_Click" FontSize="16" FontWeight="Medium" BorderBrush="#DC3545" BorderThickness="2" Background="#ced4da" Foreground="#DC3545"></Button>
+            </StackPanel>
 
 
 
-                <Button x:Name="butAddOrSave"  Background="#5D76CB" Grid.Row="7" Grid.Column="0" Width="90" HorizontalAlignment="Left"  FontSize="16" FontWeight="Bold" Content="Добавить" Click="butAddOrSave_Click" ></Button>
-                <Button x:Name="butCancel" Background="Red" Grid.Row="7" Grid.Column="1" Width="90" HorizontalAlignment="Right" FontSize="16" FontWeight="Bold" Content="Отмена" Click="butCancel_Click" ></Button>
 
 
-            </Grid>
-        </Viewbox>
+
+
+        </Grid>
     </Grid>
 </Window>

@@ -37,11 +37,13 @@ namespace DiaryApp.Windows.Films
             if (NewFilm)
             {
                 Title = "Добавление нового фильма";
+                txtTitle.Text = "Новый фильм";
                 butAddOrSave.Content = "Добавить";
             }
             else
             {
                 Title = "Редактирование фильма";
+                txtTitle.Text = "Редактирование";
                 butAddOrSave.Content = "Изменить";
 
                 if (editingFilm != null)
@@ -193,6 +195,24 @@ namespace DiaryApp.Windows.Films
 
             return true;
         }
+
+        private void btnMinimize_Click(object sender, RoutedEventArgs e)
+        {
+            this.WindowState = WindowState.Minimized;
+        }
+
+        private void btnMaximize_Click(object sender, RoutedEventArgs e)
+        {
+            if (this.WindowState == WindowState.Maximized) this.WindowState = WindowState.Normal;
+            else this.WindowState = WindowState.Maximized;
+        }
+
+        private void btnClose_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
+        }
+
+
 
 
 
