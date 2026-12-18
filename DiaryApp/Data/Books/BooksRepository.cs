@@ -10,8 +10,11 @@ namespace DiaryApp.Data.Books
 {
     public class BooksRepository: IBooksRepository
     {
-        
-        private readonly MainConnection db = new MainConnection();
+
+        private readonly MainConnection db;
+
+        public BooksRepository() : this(new MainConnection()) { }
+        public BooksRepository(MainConnection db) { this.db = db; }
 
         public List<Book> GetAllBooks()
         {

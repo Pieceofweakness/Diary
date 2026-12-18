@@ -10,7 +10,11 @@ namespace DiaryApp.Data.Games
 {
     public class GamesRepository : IGamesRepository
     {
-        private readonly MainConnection db = new MainConnection();
+        private readonly MainConnection db;
+
+        public GamesRepository() : this(new MainConnection()) { }
+        public GamesRepository(MainConnection db) { this.db = db; }
+
 
         public List<Game> GetAllGames()
         {

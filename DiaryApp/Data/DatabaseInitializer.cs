@@ -9,9 +9,14 @@ namespace DiaryApp.Data
 {
     public class DatabaseInitializer
     {
+        private readonly MainConnection mainConnection;
+
+        public DatabaseInitializer() : this(new MainConnection()) { }
+        public DatabaseInitializer(MainConnection mainConnection) { this.mainConnection = mainConnection; }
+
+
         public void Initialize()
         {
-            var mainConnection = new MainConnection();
 
             using (var conn = mainConnection.GetConnection())
             {
