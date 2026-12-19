@@ -11,14 +11,27 @@ namespace DiaryApp.Data
 {
     public class MainConnection
     {
-        private static readonly string dbPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DiaryApp", "diary.db");
+        private static readonly string defaultDbPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DiaryApp", "diary.db");
 
-        public string connectionString = $"Data Source={dbPath}";
+        public string connectionString { get; }
+
+
+        public MainConnection()
+        {
+            connectionString = $"Data Source={defaultDbPath}";
+        }
+
+        public MainConnection(string dbPath)
+        {
+            connectionString = $"Data Source={dbPath}";
+        }
+
 
 
         public IDbConnection GetConnection()
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(dbPath));
+            if (!connectionString.Contains(":memory:"))
+                Directory.CreateDirectory(Path.GetDirectoryName(defaultDbPath));
             return new SqliteConnection(connectionString);
         }
 

@@ -10,7 +10,10 @@ namespace DiaryApp.Data.Films
 {
     public class FilmsRepository: IFilmsRepository
     {
-        private readonly MainConnection db = new MainConnection();
+        private readonly MainConnection db;
+
+        public FilmsRepository() : this(new MainConnection()) { }
+        public FilmsRepository(MainConnection db) { this.db = db; }
 
 
         public List<Film> GetAllFilms()
