@@ -33,7 +33,7 @@
 ### Для разработчиков
 
 ```bash
-git clone https://github.com/<ваш-username>/DiaryApp.git
+git clone https://github.com/Pieceofweakness/Diary.git
 cd DiaryApp
 dotnet restore
 dotnet run
